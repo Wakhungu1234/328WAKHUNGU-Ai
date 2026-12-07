@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: hybrid-trading-service
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: SERVICE_API_KEY
+        generateValue: true
+      - key: MIN_ML_PROBABILITY
+        value: "0.58"
+      - key: MIN_FINAL_CONFIDENCE
+        value: "0.62"
+      - key: AI_ENHANCE_ONLY
+        value: "true"
